@@ -1,0 +1,43 @@
+-- Fix the auto_complete_request_on_donation trigger to compare volume (donations * 450ml) vs quantity_needed
+CREATE OR REPLACE FUNCTION public.auto_complete_request_on_donation()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  donation_count INTEGER;
+  total_volume_ml INTEGER;
+  request_record RECORD;
+BEGIN
+  -- Only process when outcome changes to 'donated'
+  IF NEW.outcome = 'donated' AND (OLD.outcome IS NULL OR OLD.outcome != 'donated') THEN
+    -- Get request details
+    SELECT id, quantity_needed, status INTO request_record
+    FROM hospital_requests
+    WHERE id = NEW.request_id;
+    
+    -- Count completed donations for this request
+    SELECT COUNT(*) INTO donation_count
+    FROM request_volunteers
+    WHERE request_id = NEW.request_id
+      AND outcome = 'donated';
+    
+    -- Calculate total volume in ml (each donation = 450ml)
+    total_volume_ml := donation_count * 450;
+    
+    -- If volume goal reached and request is still approved, mark as completed
+    IF total_volume_ml >= request_record.quantity_needed AND request_record.status = 'approved' THEN
+      UPDATE hospital_requests
+      SET status = 'completed',
+          updated_at = NOW()
+      WHERE id = NEW.request_id;
+      
+      RAISE LOG 'Request % auto-completed: %ml donated (needed: %ml) from % donations', 
+        NEW.request_id, total_volume_ml, request_record.quantity_needed, donation_count;
+    END IF;
+  END IF;
+  
+  RETURN NEW;
+END;
+$$;

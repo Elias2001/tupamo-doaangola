@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 13%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 13%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 13%;
+
+    /* Primary - Vermelho sangue (identidade da marca) */
+    --primary: 0 66% 47%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Cinza neutro para ações secundárias */
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 9% 46%;
+
+    /* Muted - Fundos sutis */
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+
+    /* Accent - Azul suave para hover e destaque */
+    --accent: 215 25% 94%;
+    --accent-foreground: 215 25% 27%;
+
+    /* Destructive - Vermelho intenso para ações destrutivas */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success - Verde para confirmações */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning - Âmbar para alertas */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Info - Azul para informações */
+    --info: 215 85% 55%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 0 66% 47%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar - Fundo cinza neutro com texto preto puro */
+    --sidebar-background: 220 10% 95%;
+    --sidebar-foreground: 0 0% 0%;
+    --sidebar-primary: 0 66% 47%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 10% 90%;
+    --sidebar-accent-foreground: 0 0% 0%;
+    --sidebar-border: 220 10% 85%;
+    --sidebar-ring: 0 66% 47%;
+  }
+
+  .dark {
+    --background: 220 13% 10%;
+    --foreground: 0 0% 98%;
+
+    --card: 220 13% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 220 13% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Primary - Vermelho sangue */
+    --primary: 0 66% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Cinza escuro */
+    --secondary: 220 13% 18%;
+    --secondary-foreground: 220 9% 75%;
+
+    /* Muted */
+    --muted: 220 13% 18%;
+    --muted-foreground: 220 9% 55%;
+
+    /* Accent - Azul escuro para hover */
+    --accent: 215 20% 20%;
+    --accent-foreground: 215 25% 85%;
+
+    /* Destructive */
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Info */
+    --info: 215 85% 55%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 220 13% 20%;
+    --input: 220 13% 20%;
+    --ring: 0 66% 52%;
+
+    /* Sidebar escuro com texto branco puro */
+    --sidebar-background: 220 10% 12%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 66% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 10% 18%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 10% 20%;
+    --sidebar-ring: 0 66% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Safe area for mobile bottom navigation */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Prevent horizontal overflow on mobile */
+body {
+  overflow-x: hidden;
+}
+
+/* Better touch targets on mobile */
+@media (max-width: 767px) {
+  button, a, [role="button"] {
+    min-height: 44px;
+  }
+  
+  /* Full-width dialogs on mobile */
+  [data-radix-dialog-content] {
+    max-width: calc(100vw - 1.5rem) !important;
+    max-height: calc(100vh - 2rem) !important;
+    border-radius: 0.75rem !important;
+  }
+}
+
+/* Better focus styles */
+@layer utilities {
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+}
