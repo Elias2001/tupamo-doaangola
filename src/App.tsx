@@ -8,6 +8,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { ThemeProvider } from "next-themes";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 // Legacy localStorage cleanup
 if (typeof window !== "undefined") {
   localStorage.removeItem("doaangola_view_context");
@@ -67,6 +68,7 @@ const App = () => (
         <TooltipProvider>
           <Toaster />
           <Sonner />
+          <SpeedInsights />
           <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
             <AuthProvider>
               <OfflineIndicator />
